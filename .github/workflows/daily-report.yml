@@ -1,0 +1,31 @@
+name: NetZero Report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * *'
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run report
+        run: python main.py
+        env:
+          NETZERO_API_TOKEN: ${{ secrets.NETZERO_API_TOKEN }}
+          NETZERO_SITE_ID: ${{ secrets.NETZERO_SITE_ID }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          IMPORT_RATE: ${{ secrets.IMPORT_RATE }}
+          EXPORT_RATE: ${{ secrets.EXPORT_RATE }}
