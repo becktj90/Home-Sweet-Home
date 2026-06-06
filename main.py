@@ -6,9 +6,11 @@ from report import build
 from emailer import send_report
 from charts import generate
 
-data=get_status()
+data = get_status()
 
-live=data.get('live_status',{})
+print(data)
+
+live = data.get('live_status', {})
 
 record={
 'date':str(date.today()),
