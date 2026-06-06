@@ -1,1 +1,4 @@
-requests\npandas\nmatplotlib\nsendgrid\n
+requests
+pandas
+matplotlib
+sendgrid
